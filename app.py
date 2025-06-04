@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify,render_template
 from flask_cors import CORS
 import json
 import pickle
@@ -8,6 +8,10 @@ from tensorflow.keras.preprocessing.sequence import pad_sequences
 
 app = Flask(__name__)
 CORS(app)  # Allow frontend to access backend
+
+@app.route("/")
+def home():
+    return render_template("index.html")
 
 # Load required files
 with open("tokenizer.pkl", "rb") as f:
@@ -59,4 +63,4 @@ def chat():
     return jsonify({"response": response})
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(debug=True)
